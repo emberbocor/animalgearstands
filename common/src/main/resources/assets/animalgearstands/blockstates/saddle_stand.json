@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "animalgearstands:block/saddle_stand"
+    },
+    "facing=east": {
+      "model": "animalgearstands:block/saddle_stand",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "animalgearstands:block/saddle_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "animalgearstands:block/saddle_stand",
+      "y": 270
+    }
+  }
+}

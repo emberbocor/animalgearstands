@@ -1,2 +1,2 @@
-src/generated/**/.cache/* text eol=lf
-src/generated/**/*.json text eol=lf
+neoforge/src/generated/**/.cache/* text eol=lf
+neoforge/src/generated/**/*.json text eol=lf

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Display wolf armor, horse armor, and saddles on placeable stands. Needed on both the server and the client.",
+  "authors": [
+    "emberbocor"
+  ],
+  "contact": {
+    "homepage": "https://github.com/emberbocor/animalgearstands",
+    "sources": "https://github.com/emberbocor/animalgearstands",
+    "issues": "https://github.com/emberbocor/animalgearstands/issues"
+  },
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.emberbocor.animalgearstands.AnimalGearStandsFabric"
+    ],
+    "client": [
+      "io.github.emberbocor.animalgearstands.AnimalGearStandsFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": "${fabric_loader_version_range}",
+    "fabric-api": "${fabric_api_version_range}",
+    "minecraft": "${fabric_minecraft_version_range}",
+    "java": ">=21"
+  }
+}

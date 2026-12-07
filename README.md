@@ -1,25 +1,61 @@
+# Animal Gear Stands
 
-Installation information
-=======
+Display wolf armor, horse armor, and saddles on placeable wooden stands.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Features
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+- **Wolf Armor Stand** holds wolf armor and displays its dye and wear.
+- **Horse Armor Stand** holds horse armor, including dyed leather horse armor.
+- **Saddle Stand** holds one saddle.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## How it works
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Place a stand, then right-click it with matching equipment to display or swap one item. Right-click with an empty main hand to take the display item. If your off-hand holds compatible gear, it can supply the item instead. In Survival, breaking the stand drops the stand and its contents. Creative players keep the held item when mounting a copy.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+Breaking a stand in Creative drops only its contents. Explosions release the display item and apply the usual explosion loot rules to the stand. Destruction drops follow the `doTileDrops` game rule.
+
+The Horse Armor Stand has a two-block-long stone base. Leave room behind the placement block and use the front block to interact with the stand.
+
+Each shaped recipe makes one stand. Use any planks for `P`, sticks for `S`, and a smooth stone slab for `A`. A dot marks an empty slot.
+
+| Stand | Top | Middle | Bottom |
+| --- | --- | --- | --- |
+| Wolf Armor Stand | `.S.` | `PPP` | `.A.` |
+| Horse Armor Stand | `S.S` | `PPP` | `.A.` |
+| Saddle Stand | `PPP` | `S.S` | `...` |
+
+## Requirements
+
+| Component | Required version |
+| --- | --- |
+| Minecraft Java Edition | 1.21.1 |
+| Java | 21 |
+| NeoForge | 21.1.1 or newer for Minecraft 1.21.1 |
+| Forge | 52.0.0 or newer for Minecraft 1.21.1 |
+| Fabric | Fabric Loader 0.15.11 or newer and Fabric API 0.102.0+1.21.1 or newer for Minecraft 1.21.1 |
+
+Choose the jar for your loader.
+
+## Client and server
+
+Install Animal Gear Stands on the client and the server. It also works in singleplayer.
+
+## Configuration
+
+There are no configuration options.
+
+## Saved data
+
+Each stand saves the complete displayed item with the world, including its custom name, dye, enchantments, trim, and durability.
+
+## Compatibility
+
+The stands work with vanilla equipment. With Wolf Gear Expanded installed for Minecraft 1.21.1, the Wolf Armor Stand also accepts its copper, chainmail, iron, golden, diamond, and netherite wolf armor. The display shows the tier's texture and its applicable trim, glint, and wear.
+
+## Building
+
+Run `./gradlew build` or `.\gradlew.bat build` with JDK 21. Find the loader jars in `neoforge/build/libs`, `forge/build/libs`, and `fabric/build/libs`.
+
+## License
+
+[All Rights Reserved](LICENSE)

@@ -1,0 +1,22 @@
+package io.github.emberbocor.animalgearstands;
+
+import io.github.emberbocor.animalgearstands.block.StandBlockEntity;
+import io.github.emberbocor.animalgearstands.block.Stands;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+
+public final class AnimalGearStandsFabric implements ModInitializer {
+    @Override
+    public void onInitialize() {
+        Stands.registerBlocks((id, block) -> Registry.register(BuiltInRegistries.BLOCK, id, block));
+        Stands.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
+        Stands.registerBlockEntities((id, type) -> Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, type),
+                blocks -> BlockEntityType.Builder.of(StandBlockEntity::new, blocks).build(null));
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+                .register(entries -> Stands.addCreativeItems(entries::accept));
+    }
+}
