@@ -25,9 +25,6 @@ public final class StandBlockEntity extends BlockEntity implements Clearable {
     private static final String DISPLAY_ITEM = "DisplayItem";
     private static final String DISPLAY_ITEM_VERSION = "DisplayItemDataVersion";
     private static final int MINECRAFT_1_21_1_DATA_VERSION = 3955;
-    // Vanilla's chunk fixer cannot see item stacks stored under a mod's block entity key.
-    private static final Codec<ItemStack> LEGACY_ITEM_CODEC = Codec.PASSTHROUGH.flatXmap(
-            StandBlockEntity::upgradeLegacyItem, stack -> DataResult.error(() -> "Use the current item codec to save a stand"));
     private ItemStack displayItem = ItemStack.EMPTY;
 
     public StandBlockEntity(BlockPos pos, BlockState state) {
@@ -67,14 +64,18 @@ public final class StandBlockEntity extends BlockEntity implements Clearable {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        Codec<ItemStack> codec = input.getInt(DISPLAY_ITEM_VERSION).isPresent() ? ItemStack.OPTIONAL_CODEC : LEGACY_ITEM_CODEC;
+        int sourceVersion = input.getIntOr(DISPLAY_ITEM_VERSION, MINECRAFT_1_21_1_DATA_VERSION);
+        int targetVersion = SharedConstants.getCurrentVersion().dataVersion().version();
+        // The chunk fixer cannot see DisplayItem. Use the version stored beside the stack when upgrading it.
+        Codec<ItemStack> codec = sourceVersion < targetVersion ? Codec.PASSTHROUGH.flatXmap(
+                item -> upgradeItem(item, sourceVersion, targetVersion),
+                stack -> DataResult.error(() -> "Use the current item codec to save a stand")) : ItemStack.OPTIONAL_CODEC;
         this.displayItem = input.read(DISPLAY_ITEM, codec).orElse(ItemStack.EMPTY);
     }
 
-    private static <T> DataResult<ItemStack> upgradeLegacyItem(Dynamic<T> item) {
-        // The base version uses the same stack key, but names and several components have older encodings.
+    private static <T> DataResult<ItemStack> upgradeItem(Dynamic<T> item, int sourceVersion, int targetVersion) {
         Dynamic<?> upgraded = DataFixers.getDataFixer().update(References.ITEM_STACK, item.convert(NbtOps.INSTANCE),
-                MINECRAFT_1_21_1_DATA_VERSION, SharedConstants.getCurrentVersion().dataVersion().version());
+                sourceVersion, targetVersion);
         return ItemStack.OPTIONAL_CODEC.parse(upgraded.convert(item.getOps()));
     }
 

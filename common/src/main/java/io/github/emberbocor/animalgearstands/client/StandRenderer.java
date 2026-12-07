@@ -19,9 +19,11 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.resources.model.EquipmentClientInfo.LayerType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -60,19 +62,20 @@ public final class StandRenderer implements BlockEntityRenderer<StandBlockEntity
     public void extractRenderState(StandBlockEntity stand, State state, float partialTick, Vec3 cameraPosition,
             ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(stand, state, partialTick, cameraPosition, breakProgress);
+        state.standState = stand.getBlockState();
         state.displayItem = stand.displayItem().copy();
     }
 
     @Override
     public void submit(State state, PoseStack poses, SubmitNodeCollector nodes, CameraRenderState camera) {
         ItemStack stack = state.displayItem;
-        if (!(state.blockState.getBlock() instanceof StandBlock block)
+        if (!(state.standState.getBlock() instanceof StandBlock block)
                 || (block.kind() == StandKind.SADDLE && stack.isEmpty())) {
             return;
         }
         poses.pushPose();
         poses.translate(0.5, 0.0, 0.5);
-        poses.mulPose(Axis.YP.rotationDegrees(180.0F - state.blockState.getValue(StandBlock.FACING).toYRot()));
+        poses.mulPose(Axis.YP.rotationDegrees(180.0F - state.standState.getValue(StandBlock.FACING).toYRot()));
         switch (block.kind()) {
             case WOLF_ARMOR -> {
                 fit(poses, BASE_HEIGHT + 24.0F - WoodenMannequin.INSET, -StandBlock.WOLF_FORWARD_PIXELS, 1.0F);
@@ -104,6 +107,7 @@ public final class StandRenderer implements BlockEntityRenderer<StandBlockEntity
     }
 
     public static final class State extends BlockEntityRenderState {
+        private BlockState standState = Blocks.AIR.defaultBlockState();
         private ItemStack displayItem = ItemStack.EMPTY;
     }
 }

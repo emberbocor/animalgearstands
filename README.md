@@ -28,13 +28,13 @@ Each shaped recipe makes one stand. Use any planks for `P`, sticks for `S`, and 
 
 | Component | Required version |
 | --- | --- |
-| Minecraft Java Edition | 1.21.11 |
-| Java | 21 |
-| NeoForge | 21.11.42 or newer for Minecraft 1.21.11 |
-| Forge | 61.0.1 or newer for Minecraft 1.21.11 |
-| Fabric | Fabric Loader 0.17.3 or newer and Fabric API 0.139.5+1.21.11 or newer for Minecraft 1.21.11 |
+| Minecraft Java Edition | 26.1–26.1.2 |
+| Java | 25 |
+| NeoForge | 26.1.0.1-beta for Minecraft 26.1, 26.1.1.0-beta for 26.1.1, or 26.1.2.0-beta for 26.1.2 (or a newer build for the same Minecraft version) |
+| Forge | 62.0.0 or newer for Minecraft 26.1, 63.0.0 or newer for 26.1.1, or 64.0.0 or newer for 26.1.2 |
+| Fabric | Fabric Loader 0.18.4 or newer and Fabric API 0.144.0+26.1 or newer for the selected Minecraft version |
 
-Choose the jar for your loader.
+Choose the `animalgearstands-<loader>-26.1-26.1.2-1.0.0.jar` for your loader.
 
 ## Client and server
 
@@ -48,15 +48,15 @@ There are no configuration options.
 
 Each stand saves the complete displayed item with the world, including its custom name, dye, enchantments, trim, and durability.
 
-When upgrading a world from Minecraft 1.21.1, install the 1.21.11 version of Animal Gear Stands before opening it. If a stand holds armor from Wolf Gear Expanded, install the 1.21.11 version of that mod as well.
+When upgrading a world from Minecraft 1.21.1 or 1.21.11, install the 26.1–26.1.2 version of Animal Gear Stands before opening it. If a stand holds armor from Wolf Gear Expanded, install its version for 26.1–26.1.2 as well.
 
 ## Compatibility
 
-The stands work with vanilla equipment. With Wolf Gear Expanded installed for Minecraft 1.21.11, the Wolf Armor Stand also accepts its copper, chainmail, iron, golden, diamond, and netherite wolf armor. The display shows the tier's texture and its applicable trim, glint, and wear.
+The stands work with vanilla equipment. With Wolf Gear Expanded installed for Minecraft 26.1–26.1.2, the Wolf Armor Stand also accepts its copper, chainmail, iron, golden, diamond, and netherite wolf armor. The display shows the tier's texture and its applicable trim, glint, and wear.
 
 ## Building
 
-Run `./gradlew build` or `.\gradlew.bat build` with JDK 21. Find the loader jars in `neoforge/build/libs`, `forge/build/libs`, and `fabric/build/libs`.
+Run `./gradlew build` or `.\gradlew.bat build` with JDK 25. Find the loader jars in `neoforge/build/libs`, `forge/build/libs`, and `fabric/build/libs`.
 
 ## License
 

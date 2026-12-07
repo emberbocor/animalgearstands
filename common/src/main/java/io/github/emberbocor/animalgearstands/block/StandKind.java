@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import io.github.emberbocor.animalgearstands.AnimalGearStands;
 import io.github.emberbocor.animalgearstands.platform.Services;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -49,6 +50,7 @@ public enum StandKind implements StringRepresentable {
     private static boolean isBodyArmorFor(ItemStack stack, EntityType<?> target) {
         Equippable equipment = stack.get(DataComponents.EQUIPPABLE);
         return equipment != null && equipment.slot() == EquipmentSlot.BODY && equipment.assetId().isPresent()
-                && equipment.allowedEntities().isPresent() && equipment.canBeEquippedBy(target);
+                && equipment.allowedEntities().isPresent()
+                && equipment.canBeEquippedBy(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(target));
     }
 }
