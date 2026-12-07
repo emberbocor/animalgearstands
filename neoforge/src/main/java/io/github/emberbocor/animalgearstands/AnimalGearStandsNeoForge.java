@@ -21,7 +21,7 @@ public final class AnimalGearStandsNeoForge {
         event.register(Registries.BLOCK, helper -> Stands.registerBlocks(helper::register));
         event.register(Registries.ITEM, helper -> Stands.registerItems(helper::register));
         event.register(Registries.BLOCK_ENTITY_TYPE, helper -> Stands.registerBlockEntities(helper::register,
-                blocks -> BlockEntityType.Builder.of(StandBlockEntity::new, blocks).build(null)));
+                blocks -> new BlockEntityType<>(StandBlockEntity::new, blocks)));
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

@@ -1,18 +1,33 @@
 package io.github.emberbocor.animalgearstands.block;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Dynamic;
+
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.datafix.DataFixers;
+import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public final class StandBlockEntity extends BlockEntity implements Clearable {
     private static final String DISPLAY_ITEM = "DisplayItem";
+    private static final String DISPLAY_ITEM_VERSION = "DisplayItemDataVersion";
+    private static final int MINECRAFT_1_21_1_DATA_VERSION = 3955;
+    // Vanilla's chunk fixer cannot see item stacks stored under a mod's block entity key.
+    private static final Codec<ItemStack> LEGACY_ITEM_CODEC = Codec.PASSTHROUGH.flatXmap(
+            StandBlockEntity::upgradeLegacyItem, stack -> DataResult.error(() -> "Use the current item codec to save a stand"));
     private ItemStack displayItem = ItemStack.EMPTY;
 
     public StandBlockEntity(BlockPos pos, BlockState state) {
@@ -32,7 +47,6 @@ public final class StandBlockEntity extends BlockEntity implements Clearable {
         return previous;
     }
 
-    // Clone snapshots block entity data before clearing the source and replacing the block.
     @Override
     public void clearContent() {
         this.displayItem = ItemStack.EMPTY;
@@ -40,16 +54,36 @@ public final class StandBlockEntity extends BlockEntity implements Clearable {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.displayItem = ItemStack.parseOptional(registries, tag.getCompound(DISPLAY_ITEM));
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        // Clone move snapshots the item and sets UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS on the source.
+        if (this.level instanceof ServerLevel server && !this.displayItem.isEmpty()) {
+            ItemStack displayed = this.displayItem;
+            this.clearContent();
+            Block.popResource(server, pos, displayed);
+        }
+        super.preRemoveSideEffects(pos, state);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        Codec<ItemStack> codec = input.getInt(DISPLAY_ITEM_VERSION).isPresent() ? ItemStack.OPTIONAL_CODEC : LEGACY_ITEM_CODEC;
+        this.displayItem = input.read(DISPLAY_ITEM, codec).orElse(ItemStack.EMPTY);
+    }
+
+    private static <T> DataResult<ItemStack> upgradeLegacyItem(Dynamic<T> item) {
+        // The base version uses the same stack key, but names and several components have older encodings.
+        Dynamic<?> upgraded = DataFixers.getDataFixer().update(References.ITEM_STACK, item.convert(NbtOps.INSTANCE),
+                MINECRAFT_1_21_1_DATA_VERSION, SharedConstants.getCurrentVersion().dataVersion().version());
+        return ItemStack.OPTIONAL_CODEC.parse(upgraded.convert(item.getOps()));
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
         if (!this.displayItem.isEmpty()) {
-            tag.put(DISPLAY_ITEM, this.displayItem.save(registries));
+            output.store(DISPLAY_ITEM, ItemStack.CODEC, this.displayItem);
+            output.putInt(DISPLAY_ITEM_VERSION, SharedConstants.getCurrentVersion().dataVersion().version());
         }
     }
 
@@ -59,6 +93,7 @@ public final class StandBlockEntity extends BlockEntity implements Clearable {
         if (this.displayItem.isEmpty()) {
             // Clients that skip an empty update tag still need to clear the display.
             tag.put(DISPLAY_ITEM, new CompoundTag());
+            tag.putInt(DISPLAY_ITEM_VERSION, SharedConstants.getCurrentVersion().dataVersion().version());
         }
         return tag;
     }

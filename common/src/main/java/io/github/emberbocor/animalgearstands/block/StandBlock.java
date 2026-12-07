@@ -10,7 +10,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -20,19 +19,18 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class StandBlock extends BaseEntityBlock {
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final float WOLF_FORWARD_PIXELS = 1.5F;
 
     private static final MapCodec<StandBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -93,11 +91,6 @@ public final class StandBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
-    }
-
-    @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return switch (this.kind) {
             case WOLF_ARMOR -> WOLF_SHAPES.get(state.getValue(FACING));
@@ -128,23 +121,23 @@ public final class StandBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
+    protected InteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (!this.kind.accepts(held)) {
             // Let vanilla try the off-hand before treating an empty main hand as a request to remove the item.
             if (hand == InteractionHand.MAIN_HAND && held.isEmpty() && !this.kind.accepts(player.getOffhandItem())) {
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
             }
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         if (!(level.getBlockEntity(pos) instanceof StandBlockEntity stand)) {
-            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server) {
             ItemStack previous = stand.replaceItem(server, held.consumeAndReturn(1, player));
             returnItem(player, hand, previous);
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
     }
 
     @Override
@@ -155,7 +148,7 @@ public final class StandBlock extends BaseEntityBlock {
         if (level instanceof ServerLevel server) {
             returnItem(player, InteractionHand.MAIN_HAND, stand.replaceItem(server, ItemStack.EMPTY));
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return (level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME).withoutItem();
     }
 
     private static void returnItem(Player player, InteractionHand hand, ItemStack stack) {
@@ -167,16 +160,5 @@ public final class StandBlock extends BaseEntityBlock {
         } else {
             player.getInventory().placeItemBackInInventory(stack);
         }
-    }
-
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        if (!state.is(replacement.getBlock()) && level instanceof ServerLevel
-                && level.getBlockEntity(pos) instanceof StandBlockEntity stand && !stand.displayItem().isEmpty()) {
-            ItemStack displayed = stand.displayItem();
-            stand.clearContent();
-            Block.popResource(level, pos, displayed);
-        }
-        super.onRemove(state, level, pos, replacement, moving);
     }
 }

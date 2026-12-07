@@ -6,7 +6,9 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 import io.github.emberbocor.animalgearstands.AnimalGearStands;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
@@ -27,18 +29,23 @@ public final class Stands {
 
     private static StandBlock create(StandKind kind) {
         return new StandBlock(kind, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-                .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK));
+                .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK)
+                .setId(ResourceKey.create(Registries.BLOCK, AnimalGearStands.id(kind.getSerializedName()))));
     }
 
-    public static void registerBlocks(BiConsumer<ResourceLocation, Block> register) {
+    public static void registerBlocks(BiConsumer<Identifier, Block> register) {
         BLOCKS.forEach(block -> register.accept(id(block), block));
     }
 
-    public static void registerItems(BiConsumer<ResourceLocation, Item> register) {
-        BLOCKS.forEach(block -> register.accept(id(block), new BlockItem(block, new Item.Properties())));
+    public static void registerItems(BiConsumer<Identifier, Item> register) {
+        BLOCKS.forEach(block -> {
+            Identifier id = id(block);
+            register.accept(id, new BlockItem(block,
+                    new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix()));
+        });
     }
 
-    public static void registerBlockEntities(BiConsumer<ResourceLocation, BlockEntityType<?>> register,
+    public static void registerBlockEntities(BiConsumer<Identifier, BlockEntityType<?>> register,
             Function<Block[], BlockEntityType<StandBlockEntity>> createType) {
         standType = createType.apply(BLOCKS.toArray(Block[]::new));
         register.accept(AnimalGearStands.id("gear_stand"), standType);
@@ -52,7 +59,7 @@ public final class Stands {
         BLOCKS.forEach(output);
     }
 
-    private static ResourceLocation id(StandBlock block) {
+    private static Identifier id(StandBlock block) {
         return AnimalGearStands.id(block.kind().getSerializedName());
     }
 }

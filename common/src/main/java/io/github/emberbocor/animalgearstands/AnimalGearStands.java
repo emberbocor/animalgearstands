@@ -1,6 +1,6 @@
 package io.github.emberbocor.animalgearstands;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public final class AnimalGearStands {
     public static final String MODID = "animalgearstands";
@@ -9,7 +9,7 @@ public final class AnimalGearStands {
     private AnimalGearStands() {
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
     }
 }

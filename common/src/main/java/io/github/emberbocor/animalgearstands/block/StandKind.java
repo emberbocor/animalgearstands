@@ -4,14 +4,17 @@ import com.mojang.serialization.Codec;
 
 import io.github.emberbocor.animalgearstands.AnimalGearStands;
 import io.github.emberbocor.animalgearstands.platform.Services;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.AnimalArmorItem;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.equipment.Equippable;
 
 public enum StandKind implements StringRepresentable {
     WOLF_ARMOR("wolf_armor_stand"),
@@ -20,7 +23,7 @@ public enum StandKind implements StringRepresentable {
 
     public static final Codec<StandKind> CODEC = StringRepresentable.fromEnum(StandKind::values);
     public static final TagKey<Item> WOLF_GEAR_ARMOR = TagKey.create(Registries.ITEM,
-            ResourceLocation.fromNamespaceAndPath(AnimalGearStands.WOLF_GEAR_EXPANDED, "wolf_armor"));
+            Identifier.fromNamespaceAndPath(AnimalGearStands.WOLF_GEAR_EXPANDED, "wolf_armor"));
 
     private final String id;
 
@@ -36,13 +39,16 @@ public enum StandKind implements StringRepresentable {
     public boolean accepts(ItemStack stack) {
         return switch (this) {
             case WOLF_ARMOR -> stack.is(Items.WOLF_ARMOR)
-                    || (stack.getItem() instanceof AnimalArmorItem armor
-                        && armor.getBodyType() == AnimalArmorItem.BodyType.CANINE
-                        && stack.is(WOLF_GEAR_ARMOR)
-                        && Services.PLATFORM.isModLoaded(AnimalGearStands.WOLF_GEAR_EXPANDED));
-            case HORSE_ARMOR -> stack.getItem() instanceof AnimalArmorItem armor
-                    && armor.getBodyType() == AnimalArmorItem.BodyType.EQUESTRIAN;
+                    || (Services.PLATFORM.isModLoaded(AnimalGearStands.WOLF_GEAR_EXPANDED)
+                        && stack.is(WOLF_GEAR_ARMOR) && isBodyArmorFor(stack, EntityType.WOLF));
+            case HORSE_ARMOR -> isBodyArmorFor(stack, EntityType.HORSE);
             case SADDLE -> stack.is(Items.SADDLE);
         };
+    }
+
+    private static boolean isBodyArmorFor(ItemStack stack, EntityType<?> target) {
+        Equippable equipment = stack.get(DataComponents.EQUIPPABLE);
+        return equipment != null && equipment.slot() == EquipmentSlot.BODY && equipment.assetId().isPresent()
+                && equipment.allowedEntities().isPresent() && equipment.canBeEquippedBy(target);
     }
 }

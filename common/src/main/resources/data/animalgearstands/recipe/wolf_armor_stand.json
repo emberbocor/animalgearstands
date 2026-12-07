@@ -7,15 +7,9 @@
     " A "
   ],
   "key": {
-    "P": {
-      "tag": "minecraft:planks"
-    },
-    "S": {
-      "item": "minecraft:stick"
-    },
-    "A": {
-      "item": "minecraft:smooth_stone_slab"
-    }
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick",
+    "A": "minecraft:smooth_stone_slab"
   },
   "result": {
     "id": "animalgearstands:wolf_armor_stand",
