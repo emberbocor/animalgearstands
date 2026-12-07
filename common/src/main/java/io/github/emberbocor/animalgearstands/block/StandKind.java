@@ -11,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -41,8 +42,8 @@ public enum StandKind implements StringRepresentable {
         return switch (this) {
             case WOLF_ARMOR -> stack.is(Items.WOLF_ARMOR)
                     || (Services.PLATFORM.isModLoaded(AnimalGearStands.WOLF_GEAR_EXPANDED)
-                        && stack.is(WOLF_GEAR_ARMOR) && isBodyArmorFor(stack, EntityType.WOLF));
-            case HORSE_ARMOR -> isBodyArmorFor(stack, EntityType.HORSE);
+                        && stack.is(WOLF_GEAR_ARMOR) && isBodyArmorFor(stack, EntityTypes.WOLF));
+            case HORSE_ARMOR -> isBodyArmorFor(stack, EntityTypes.HORSE);
             case SADDLE -> stack.is(Items.SADDLE);
         };
     }
