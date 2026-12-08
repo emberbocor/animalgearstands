@@ -1,61 +1,82 @@
 # Animal Gear Stands
 
-Display wolf armor, horse armor, and saddles on placeable wooden stands.
+Show off your wolf armor, horse armor and saddles on wooden stands, looking just as they do on the animals.
+
+Available for NeoForge, Forge and Fabric.
 
 ## Features
 
-- **Wolf Armor Stand** holds wolf armor and displays its dye and wear.
-- **Horse Armor Stand** holds horse armor, including dyed leather horse armor.
-- **Saddle Stand** holds one saddle.
+- **Wolf Armor Stand.** A wooden wolf on a smooth stone base. It holds one wolf armor.
+- **Horse Armor Stand.** A full-size wooden horse on a two-block smooth stone base. It holds one horse armor: leather, iron, golden or diamond.
+- **Saddle Stand.** A wooden rack that holds one saddle.
+- **Looks like the real thing.** Gear on a stand looks the same as on a live wolf or horse. Dyed wolf armor and dyed leather horse armor keep their color, and damaged wolf armor shows its cracks. With Wolf Gear Expanded, trims and the enchantment glint show on wolf armor too.
+- **Complete items.** A stand keeps the whole item, with its name, dye, enchantments, trim and durability, and gives it back unchanged.
+- **Wolf Gear Expanded tiers.** With Wolf Gear Expanded installed, the Wolf Armor Stand also holds its copper, chainmail, iron, gold, diamond and netherite wolf armor.
+- **Simple recipes.** Each stand is crafted from planks and sticks, and the two armor stands also take a smooth stone slab.
 
 ## How it works
 
-Place a stand, then right-click it with matching equipment to display or swap one item. Right-click with an empty main hand to take the display item. If your off-hand holds compatible gear, it can supply the item instead. In Survival, breaking the stand drops the stand and its contents. Creative players keep the held item when mounting a copy.
+- **Putting gear on.** Right-click a stand with matching gear. The stand takes one item from your hand, even from a stack. In Creative, the stand gets a copy and the item stays in your hand.
+- **Swapping.** Right-click an occupied stand with matching gear to swap. The old item goes into the hand you used if that hand is now empty, otherwise into your inventory. If your inventory is full, it drops next to you.
+- **Taking gear off.** Right-click an occupied stand with an empty main hand. The item goes into your main hand.
+- **Off-hand.** If your main hand is empty and your off-hand holds matching gear, the off-hand gear goes on the stand, or swaps with the item on it. To take gear off with an empty main hand, the off-hand must not hold matching gear.
+- **Sneaking.** As with other blocks, sneaking while you hold an item uses the item instead of the stand.
+- **Wrong items.** A stand does not take items it does not accept, and the item on it stays where it is.
+- **Breaking a stand.** In Survival, a broken stand drops itself and the item on it. In Creative, it drops only the item on it, like other blocks.
+- **Explosions.** An explosion always drops the item on the stand. The stand itself drops by the usual explosion rules, like other blocks.
+- **`doTileDrops`.** With the `doTileDrops` game rule off, a broken stand drops nothing, and the item on it is lost.
+- **Pistons.** Pistons cannot push or break a stand.
+- **Horse Armor Stand base.** Only the front block holds the stand, but its base reaches one block further back. Place it with a free block behind it and keep that space free. Right-click the front part to use it.
 
-Breaking a stand in Creative drops only its contents. Explosions release the display item and apply the usual explosion loot rules to the stand. Destruction drops follow the `doTileDrops` game rule.
+## Recipes
 
-The Horse Armor Stand has a two-block-long stone base. Leave room behind the placement block and use the front block to interact with the stand.
+Each recipe makes one stand. Any kind of planks works.
 
-Each shaped recipe makes one stand. Use any planks for `P`, sticks for `S`, and a smooth stone slab for `A`. A dot marks an empty slot.
-
-| Stand | Top | Middle | Bottom |
-| --- | --- | --- | --- |
-| Wolf Armor Stand | `.S.` | `PPP` | `.A.` |
-| Horse Armor Stand | `S.S` | `PPP` | `.A.` |
-| Saddle Stand | `PPP` | `S.S` | `...` |
+- **Wolf Armor Stand.** A stick in the middle of the top row, three planks across the middle row, and a smooth stone slab in the middle of the bottom row.
+- **Horse Armor Stand.** A stick in each top corner, three planks across the middle row, and a smooth stone slab in the middle of the bottom row.
+- **Saddle Stand.** Three planks across one row, and a stick under each end plank. The middle slot under the planks stays empty.
 
 ## Requirements
 
-| Component | Required version |
-| --- | --- |
-| Minecraft Java Edition | 1.21.1 |
-| Java | 21 |
-| NeoForge | 21.1.1 or newer for Minecraft 1.21.1 |
-| Forge | 52.0.0 or newer for Minecraft 1.21.1 |
-| Fabric | Fabric Loader 0.15.11 or newer and Fabric API 0.102.0+1.21.1 or newer for Minecraft 1.21.1 |
+| | NeoForge | Forge | Fabric |
+|---|---|---|---|
+| Minecraft | 1.21.1 | 1.21.1 | 1.21.1 |
+| Java | 21 | 21 | 21 |
+| Loader | NeoForge 21.1.1 or newer | Forge 52.0.0 or newer | Fabric Loader 0.15.11 or newer |
+| Other | | | Fabric API 0.102.0 or newer |
+| Jar | `animalgearstands-neoforge-1.21.1-1.0.0.jar` | `animalgearstands-forge-1.21.1-1.0.0.jar` | `animalgearstands-fabric-1.21.1-1.0.0.jar` |
 
-Choose the jar for your loader.
+On Minecraft 1.21.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
 
-## Client and server
+### Client and server
 
-Install Animal Gear Stands on the client and the server. It also works in singleplayer.
+The mod adds new blocks, so it must be installed on both the server and every client. Clients without the mod cannot join a server that has it.
 
-## Configuration
-
-There are no configuration options.
+In singleplayer, install it in your own game.
 
 ## Saved data
 
-Each stand saves the complete displayed item with the world, including its custom name, dye, enchantments, trim, and durability.
+Each stand saves the complete item on it with the world, including its custom name, dye, enchantments, trim and durability.
+
+## Removing the mod
+
+The world opens normally, but the stands are gone: the game removes them and leaves empty space. The gear on them is lost with them. Stand items in inventories and containers disappear too. Take your gear off the stands before you remove the mod.
 
 ## Compatibility
 
-The stands work with vanilla equipment. With Wolf Gear Expanded installed for Minecraft 1.21.1, the Wolf Armor Stand also accepts its copper, chainmail, iron, golden, diamond, and netherite wolf armor. The display shows the tier's texture and its applicable trim, glint, and wear.
+- **Vanilla equipment.** The Wolf Armor Stand holds vanilla wolf armor, the Horse Armor Stand holds all vanilla horse armor, and the Saddle Stand holds the vanilla saddle.
+- **Wolf Gear Expanded.** With Wolf Gear Expanded for Minecraft 1.21.1, the Wolf Armor Stand also holds its six wolf armor tiers. Each one shows its own texture, its trim with the colors Wolf Gear Expanded uses on the wolf, the enchantment glint and its cracks.
+- **Horse armor from other mods.** The Horse Armor Stand holds horse armor from other mods if it is built on the vanilla horse armor item, and shows it with its own texture.
+- **Other modded gear.** Wolf armor from mods other than Wolf Gear Expanded, and saddles from other mods, do not fit on the stands.
 
-## Building
+## Building from source
 
-Run `./gradlew build` or `.\gradlew.bat build` with JDK 21. Find the loader jars in `neoforge/build/libs`, `forge/build/libs`, and `fabric/build/libs`.
+```
+./gradlew build
+```
+
+Building needs JDK 21. The jars are written to `neoforge/build/libs/`, `forge/build/libs/` and `fabric/build/libs/`.
 
 ## License
 
-[All Rights Reserved](LICENSE)
+All Rights Reserved. See [LICENSE](LICENSE).
