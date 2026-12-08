@@ -29,7 +29,7 @@ public final class Stands {
 
     private static StandBlock create(StandKind kind) {
         return new StandBlock(kind, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-                .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK)
+                .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
                 .setId(ResourceKey.create(Registries.BLOCK, AnimalGearStands.id(kind.getSerializedName()))));
     }
 

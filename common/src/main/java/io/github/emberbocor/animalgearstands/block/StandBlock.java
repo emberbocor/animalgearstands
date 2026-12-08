@@ -2,12 +2,10 @@ package io.github.emberbocor.animalgearstands.block;
 
 import java.util.Map;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -32,10 +30,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class StandBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final float WOLF_FORWARD_PIXELS = 1.5F;
-
-    private static final MapCodec<StandBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            StandKind.CODEC.fieldOf("kind").forGetter(StandBlock::kind), propertiesCodec()
-    ).apply(instance, StandBlock::new));
 
     private static final VoxelShape WOLF_MANNEQUIN_SHAPE = Shapes.or(
             Block.box(5, 2, 3, 11, 10, 16),
@@ -63,11 +57,6 @@ public final class StandBlock extends BaseEntityBlock {
 
     public StandKind kind() {
         return this.kind;
-    }
-
-    @Override
-    protected MapCodec<StandBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -158,7 +147,7 @@ public final class StandBlock extends BaseEntityBlock {
         if (player.getItemInHand(hand).isEmpty()) {
             player.setItemInHand(hand, stack);
         } else {
-            player.getInventory().placeItemBackInInventory(stack);
+            player.getInventory().placeItemBackInInventory(stack, Prediction.SERVER_ONLY);
         }
     }
 }

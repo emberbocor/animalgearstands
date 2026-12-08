@@ -28,13 +28,13 @@ Each shaped recipe makes one stand. Use any planks for `P`, sticks for `S`, and 
 
 | Component | Required version |
 | --- | --- |
-| Minecraft Java Edition | 26.2 |
+| Minecraft Java Edition | 26.3 |
 | Java | 25 |
-| NeoForge | 26.2.0.0-beta or newer for Minecraft 26.2 |
-| Forge | 65.0.0 or newer for Minecraft 26.2 |
-| Fabric | Fabric Loader 0.18.4 or newer and Fabric API 0.152.1+26.2 or newer for Minecraft 26.2 |
+| NeoForge | 26.3.0.0-beta or newer for Minecraft 26.3 |
+| Forge | 66.0.2 or newer for Minecraft 26.3 |
+| Fabric | Fabric Loader 0.19.3 or newer and Fabric API 0.160.5+26.3 or newer for Minecraft 26.3 |
 
-Choose the `animalgearstands-<loader>-26.2-1.0.0.jar` for your loader.
+Choose the `animalgearstands-<loader>-26.3-1.0.0.jar` for your loader.
 
 ## Client and server
 
@@ -48,11 +48,11 @@ There are no configuration options.
 
 Each stand saves the complete displayed item with the world, including its custom name, dye, enchantments, trim, and durability.
 
-When upgrading a world from Minecraft 1.21.1, 1.21.11, or 26.1–26.1.2, install the 26.2 version of Animal Gear Stands before opening it. If a stand holds armor from Wolf Gear Expanded, install its version for 26.2 as well.
+When upgrading a world from Minecraft 1.21.1, 1.21.11, 26.1–26.1.2, or 26.2, install the 26.3 version of Animal Gear Stands before opening it. If a stand holds armor from Wolf Gear Expanded, install its version for 26.3 as well.
 
 ## Compatibility
 
-The stands work with vanilla equipment. With Wolf Gear Expanded installed for Minecraft 26.2, the Wolf Armor Stand also accepts its copper, chainmail, iron, golden, diamond, and netherite wolf armor. The display shows the tier's texture and its applicable trim, glint, and wear.
+The stands work with vanilla equipment. With Wolf Gear Expanded installed for Minecraft 26.3, the Wolf Armor Stand also accepts its copper, chainmail, iron, golden, diamond, and netherite wolf armor. The display shows the tier's texture and its applicable trim, glint, and wear.
 
 ## Building
 

@@ -1,7 +1,5 @@
 package io.github.emberbocor.animalgearstands.block;
 
-import com.mojang.serialization.Codec;
-
 import io.github.emberbocor.animalgearstands.AnimalGearStands;
 import io.github.emberbocor.animalgearstands.platform.Services;
 import net.minecraft.core.component.DataComponents;
@@ -23,7 +21,6 @@ public enum StandKind implements StringRepresentable {
     HORSE_ARMOR("horse_armor_stand"),
     SADDLE("saddle_stand");
 
-    public static final Codec<StandKind> CODEC = StringRepresentable.fromEnum(StandKind::values);
     public static final TagKey<Item> WOLF_GEAR_ARMOR = TagKey.create(Registries.ITEM,
             Identifier.fromNamespaceAndPath(AnimalGearStands.WOLF_GEAR_EXPANDED, "wolf_armor"));
 

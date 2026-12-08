@@ -50,7 +50,8 @@ public final class StandRenderer implements BlockEntityRenderer<StandBlockEntity
         this.saddle = new Model.Simple(saddleModel, RenderTypes::armorCutoutNoCull);
         this.wolf = new WoodenMannequin(wolfModel);
         this.horse = new WoodenMannequin(horseModel);
-        this.equipment = new EquipmentAppearance(Minecraft.getInstance().getResourceManager());
+        Minecraft client = Minecraft.getInstance();
+        this.equipment = new EquipmentAppearance(client.getResourceManager(), client.getPalettedTextureManager());
     }
 
     @Override
@@ -75,7 +76,7 @@ public final class StandRenderer implements BlockEntityRenderer<StandBlockEntity
         }
         poses.pushPose();
         poses.translate(0.5, 0.0, 0.5);
-        poses.mulPose(Axis.YP.rotationDegrees(180.0F - state.standState.getValue(StandBlock.FACING).toYRot()));
+        poses.rotateDegrees(Axis.YP, 180.0F - state.standState.getValue(StandBlock.FACING).toYRot());
         switch (block.kind()) {
             case WOLF_ARMOR -> {
                 fit(poses, BASE_HEIGHT + 24.0F - WoodenMannequin.INSET, -StandBlock.WOLF_FORWARD_PIXELS, 1.0F);
