@@ -8,10 +8,10 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://github.com/emberbocor/animalgearstands"
-authors="emberbocor"
+authors="Ember Bocor"
 description='''
-Display wolf armor, horse armor, and saddles on placeable stands.
-Needed on both the server and the client. Also works in singleplayer.
+Wooden stands that show off wolf armor, horse armor and saddles, looking just as they do on the animals.
+Needed on both the server and the client.
 '''
 
 [[dependencies.${mod_id}]]
