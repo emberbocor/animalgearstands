@@ -44,7 +44,7 @@ Each recipe makes one stand. Any kind of planks works.
 | Java | 21 | 21 | 21 |
 | Loader | NeoForge 21.1.1 or newer | Forge 52.0.0 or newer | Fabric Loader 0.15.11 or newer |
 | Other | | | Fabric API 0.102.0 or newer |
-| Jar | `animalgearstands-neoforge-1.21.1-1.0.0.jar` | `animalgearstands-forge-1.21.1-1.0.0.jar` | `animalgearstands-fabric-1.21.1-1.0.0.jar` |
+| Jar | `animalgearstands-neoforge-1.21.1-<version>.jar` | `animalgearstands-forge-1.21.1-<version>.jar` | `animalgearstands-fabric-1.21.1-<version>.jar` |
 
 On Minecraft 1.21.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
 
